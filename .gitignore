@@ -1,2 +1,9 @@
 .direnv/
+
+# Build files from rust
 target/
+Cargo.lock
+
+
+# Exclude
+.vscode/
