@@ -27,7 +27,24 @@ mod my_module {
     use super::Command;
 
     // TODO: Complete the function as described above.
-    // pub fn transformer(input: ???) -> ??? { ??? }
+    pub fn transformer(input: Vec<(String, Command)>) -> Vec<String> {
+        let mut final_vector: Vec<String> = vec![];
+        for tuple in input.iter() {
+            match tuple.1 {
+                Command::Uppercase => final_vector.push(tuple.0.to_uppercase()),
+                Command::Trim => final_vector.push(tuple.0.trim().to_string()),
+                Command::Append(k) => {
+                    let mut temp = tuple.0.clone();
+                    // concat!()
+                    for _i in 0..k {
+                        temp += "bar";
+                    }
+                    final_vector.push(temp);
+                }
+            }
+        }
+        final_vector
+    }
 }
 
 fn main() {
@@ -37,8 +54,8 @@ fn main() {
 #[cfg(test)]
 mod tests {
     // TODO: What do we need to import to have `transformer` in scope?
-    // use ???;
     use super::Command;
+    use crate::my_module::transformer;
 
     #[test]
     fn it_works() {
