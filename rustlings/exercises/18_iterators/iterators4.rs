@@ -10,6 +10,13 @@ fn factorial(num: u64) -> u64 {
     // - additional variables
     // For an extra challenge, don't use:
     // - recursion
+    let mut collect = num;
+    match num {
+        0..1 => collect = 1,
+        _ => collect *= factorial(num - 1),
+    };
+    collect
+    // (2..=num).fold(1, |acc, x| acc * x) <- pretty cool
 }
 
 fn main() {
