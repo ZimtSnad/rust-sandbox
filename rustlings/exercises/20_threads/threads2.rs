@@ -10,7 +10,7 @@ struct JobStatus {
 
 fn main() {
     // TODO: `Arc` isn't enough if you want a **mutable** shared state.
-    let status = Arc::new(JobStatus { jobs_done: 0 });
+    let mut status = Arc::new(JobStatus { jobs_done: 0 });
 
     let mut handles = Vec::new();
     for _ in 0..10 {
@@ -30,5 +30,5 @@ fn main() {
     }
 
     // TODO: Print the value of `JobStatus.jobs_done`.
-    println!("Jobs done: {}", todo!());
+    println!("Jobs done: {}", status.jobs_done);
 }
